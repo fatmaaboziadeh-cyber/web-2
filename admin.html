@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة المذاق الأصيل - لوحة تحكم المدير</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script src="admin.js" defer></script>
+  
+</head>
+<body>
+  <div class="app-layout">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <span>إدارة المذاق الأصيل</span>
+        </div>
+        <ul class="nav-list">
+          <li><a href="#overview" class="nav-link active"> نظرة عامة</a></li>
+          <li><a href="#meals-section" class="nav-link"> إدارة الوجبات</a></li>
+          <li><a href="#orders-section" class="nav-link"> الطلبات الواردة</a></li>
+          <li><a href="#reservations-section" class="nav-link"> حجوزات الطاولات</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">لوحة تحكم المدير - 2026</div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-right">
+          <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="فتح القائمة">☰</button>
+          <h1 class="welcome-text">مرحباً بك، مدير المطعم </h1>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn">🌙 الوضع الليلي</button>
+      </header>
+
+      <!-- بطاقات المؤشرات -->
+      <section class="kpi-grid" id="overview">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي الإيرادات</div>
+          <div class="kpi-value revenue" id="kpiRevenue">$0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الطلبات المسجلة</div>
+          <div class="kpi-value" id="kpiOrders">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">الوجبات المتاحة</div>
+          <div class="kpi-value" id="kpiMeals">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">حجوزات الطاولات</div>
+          <div class="kpi-value" id="kpiReservations">0</div>
+        </div>
+      </section>
+
+      <!-- إدارة الوجبات -->
+      <section class="meals-grid" id="meals-section">
+        <div class="card">
+          <h2 class="card-title"> إضافة وجبة جديدة</h2>
+          <form id="addMealForm" novalidate>
+            <div class="form-group">
+              <label for="mealName">اسم الوجبة</label>
+              <input type="text" id="mealName" class="form-control" placeholder="مثال: بيتزا مارجريتا" required />
+            </div>
+            <div class="form-group">
+              <label for="mealCategory">التصنيف</label>
+              <select id="mealCategory" class="form-control">
+                <option value="مشويات">مشويات</option>
+                <option value="برجر">برجر</option>
+                <option value="مشروبات">مشروبات</option>
+                <option value="حلويات">حلويات</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mealPrice">السعر ($)</label>
+              <input type="number" id="mealPrice" class="form-control" placeholder="0.00" step="0.01" min="0.01" required />
+            </div>
+            <button type="submit" class="btn-primary">إضافة للقائمة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="meal-list-header">
+            <h2 class="card-title"> قائمة الوجبات الحالية</h2>
+            <input type="text" id="mealSearch" placeholder="بحث باسم الوجبة..." />
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم الوجبة</th>
+                  <th>التصنيف</th>
+                  <th>السعر</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="mealsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- الطلبات الواردة وحجوزات الطاولات -->
+      <section class="bottom-grid">
+        <div class="card" id="orders-section">
+          <h2 class="card-title"> الطلبات الواردة</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>التفاصيل</th>
+                  <th>الإجمالي</th>
+                  <th>الحالة</th>
+                  <th>تحديث</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="reservations-section">
+          <h2 class="card-title"> حجوزات الطاولات</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الأشخاص</th>
+                  <th>الموعد</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="reservationsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</body>
+</html>
